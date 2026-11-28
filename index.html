@@ -372,5 +372,14 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("App ready offline"))
+      .catch(error => console.log(error));
+  });
+}
+</script>
 </body>
 </html>
