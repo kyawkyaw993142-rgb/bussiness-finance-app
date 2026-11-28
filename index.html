@@ -179,6 +179,16 @@ footer{text-align:center;color:#8994a4;font-size:11px;padding:15px}
 </main>
 
 <script>
+
+const SUPABASE_URL = "https://kgqvbfttzwqegzobxlcr.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_SnyH3AgdF1uIyQRrRBPG3Q_Ys7GLFH6";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const KEY="businessFinancePro_v2";
 const PROFILE="businessFinanceProfile_v2";
 let records=[];
