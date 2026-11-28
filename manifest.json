@@ -1,0 +1,13 @@
+
+{
+  "id": "/bussiness-finance-app/",
+  "name": "Business Finance",
+  "short_name": "My Finance",
+  "description": "Business Finance Management App",
+  "start_url": "/bussiness-finance-app/",
+  "scope": "/bussiness-finance-app/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e40af",
+  "orientation": "portrait"
+}
