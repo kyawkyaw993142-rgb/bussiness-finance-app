@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142d4e">
+<title>Business Finance Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f8;color:#17243a;font-family:Arial,sans-serif}
+header{background:#142d4e;color:white;padding:20px}
+header h2{margin:0 0 5px}
+header p{margin:0;color:#cbd8e8;font-size:13px}
+main{max-width:650px;margin:auto;padding:14px}
+.card{background:white;border-radius:15px;padding:16px;margin-bottom:13px;box-shadow:0 2px 10px #10243a0b}
+h3{font-size:17px;margin:0 0 13px}
+label{display:block;font-size:13px;margin-top:10px;color:#536176}
+input,select,button{width:100%;padding:12px;margin-top:7px;border:1px solid #dce2e9;border-radius:9px;font-size:15px;background:white;color:#17243a}
+button{background:#183e68;color:white;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#e9eff7;color:#183e68}
+button.danger{background:#fff0f0;color:#c43b43}
+button.small{width:auto;padding:7px 10px;font-size:12px;margin:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{padding:14px;border-radius:12px;background:#f7f9fc}
+.stat span{font-size:12px;color:#64748b}
+.stat strong{display:block;font-size:19px;margin-top:7px;overflow-wrap:anywhere}
+.green{color:#159765}.red{color:#d64b52}.blue{color:#245a92}
+.big{font-size:29px!important}
+.muted{color:#78869a;font-size:12px}
+.tabs{display:flex;gap:7px;margin:12px 0;overflow:auto}
+.tabs button{white-space:nowrap;width:auto;margin:0;padding:10px 13px}
+.tabs button.active{background:#183e68;color:white}
+.record{border-bottom:1px solid #edf0f4;padding:12px 0}
+.record:last-child{border:0}
+.record-top{display:flex;justify-content:space-between;gap:8px}
+.record-title{font-weight:bold;overflow-wrap:anywhere}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+.bar-row{margin:12px 0}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.bar-bg{height:10px;background:#edf1f6;border-radius:10px;overflow:hidden}
+.bar{height:100%;border-radius:10px}
+.inbar{background:#20a575}.exbar{background:#df6870}
+.hidden{display:none}
+footer{text-align:center;color:#8994a4;font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+<header>
+<h2 id="businessTitle">Business Finance Pro</h2>
+<p>လုပ်ငန်းငွေစာရင်းနှင့် Data Analytics</p>
+</header>
+<main>
+
+<div class="card">
+<label>လုပ်ငန်းအမည်</label>
+<input id="businessName" placeholder="ဥပမာ - My Shop">
+<label>လုပ်ငန်းအမျိုးအစား</label>
+<select id="businessType">
+<option>အထွေထွေလုပ်ငန်း</option>
+<option>ကုန်ပစ္စည်းအရောင်းဆိုင်</option>
+<option>Online Shop</option>
+<option>စားသောက်ဆိုင်</option>
+<option>ဝန်ဆောင်မှုလုပ်ငန်း</option>
+<option>အခြား</option>
+</select>
+<button onclick="saveProfile()">လုပ်ငန်းအချက်အလက် သိမ်းမယ်</button>
+</div>
+
+<div class="tabs">
+<button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
+<button onclick="showTab('recordsPage',this)">စာရင်းများ</button>
+<button onclick="showTab('addPage',this)">စာရင်းထည့်ရန်</button>
+<button onclick="showTab('toolsPage',this)">Backup</button>
+</div>
+
+<section id="dashboard">
+<div class="card">
+<h3>လစဉ် Dashboard</h3>
+<label>ကြည့်ရှုလိုသောလ</label>
+<input type="month" id="monthFilter">
+<div class="grid" style="margin-top:13px">
+<div class="stat"><span>စုစုပေါင်းဝင်ငွေ</span><strong class="green" id="totalIncome">฿0</strong></div>
+<div class="stat"><span>စုစုပေါင်းအသုံးစရိတ်</span><strong class="red" id="totalExpense">฿0</strong></div>
+<div class="stat"><span>အသားတင်အမြတ်</span><strong class="green" id="netProfit">฿0</strong></div>
+<div class="stat"><span>အရှုံး</span><strong class="red" id="netLoss">฿0</strong></div>
+</div>
+<div class="stat" style="margin-top:10px">
+<span>လက်ကျန် (ရွေးထားသောလ)</span>
+<strong class="big blue" id="balance">฿0</strong>
+</div>
+</div>
+
+<div class="card">
+<h3>ဝင်ငွေနှင့် အသုံးစရိတ် နှိုင်းယှဉ်ချက်</h3>
+<div id="comparison" class="muted">စာရင်းမရှိသေးပါ။</div>
+</div>
+
+<div class="card">
+<h3>အသုံးစရိတ် အမျိုးအစားခွဲခြမ်းမှု</h3>
+<div id="categoryReport" class="muted">စာရင်းမရှိသေးပါ။</div>
+</div>
+
+<div class="card">
+<h3>နောက်ဆုံးစာရင်းများ</h3>
+<div id="recentRecords" class="muted">စာရင်းမရှိသေးပါ။</div>
+</div>
+</section>
+
+<section id="recordsPage" class="hidden">
+<div class="card">
+<h3>စာရင်းမှတ်တမ်း</h3>
+<label>လအလိုက် ရှာရန်</label>
+<input type="month" id="recordMonth">
+<div id="allRecords"></div>
+</div>
+</section>
+
+<section id="addPage" class="hidden">
+<div class="card">
+<h3 id="formTitle">ငွေစာရင်းအသစ်ထည့်ရန်</h3>
+<input type="hidden" id="editId">
+<label>စာရင်းအမျိုးအစား</label>
+<select id="entryType">
+<option value="income">ဝင်ငွေ</option>
+<option value="expense">အသုံးစရိတ်</option>
+</select>
+<label>အကြောင်းအရာ</label>
+<input id="entryNote" placeholder="ဥပမာ - ကုန်ပစ္စည်းရောင်းရငွေ">
+<label>အမျိုးအစား</label>
+<select id="entryCategory">
+<option>အရောင်း</option>
+<option>ဝန်ဆောင်မှု</option>
+<option>အစားအသောက်</option>
+<option>ကုန်ပစ္စည်းဝယ်ယူမှု</option>
+<option>လစာ</option>
+<option>အိမ်ငှားခ</option>
+<option>သယ်ယူပို့ဆောင်ရေး</option>
+<option>မီး/ရေ</option>
+<option>အခြား</option>
+</select>
+<label>ငွေပမာဏ (THB)</label>
+<input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="1000">
+<label>ရက်စွဲ</label>
+<input id="entryDate" type="date">
+<button onclick="saveRecord()">စာရင်းသိမ်းမယ်</button>
+<button class="secondary" onclick="cancelEdit()">မလုပ်တော့ပါ</button>
+</div>
+</section>
+
+<section id="toolsPage" class="hidden">
+<div class="card">
+<h3>ဒေတာ Backup</h3>
+<p class="muted">စာရင်းအားလုံးကို JSON ဖိုင်အဖြစ် သိမ်းထားနိုင်သည်။ ဖုန်းပြောင်းသည့်အခါ ပြန်ထည့်နိုင်သည်။</p>
+<button onclick="backupData()">Backup ဖိုင်ထုတ်မယ်</button>
+<label>Backup ဖိုင် ပြန်ထည့်ရန်</label>
+<input type="file" id="restoreFile" accept=".json,application/json">
+<button class="secondary" onclick="restoreData()">Restore လုပ်မယ်</button>
+</div>
+<div class="card">
+<h3>လစဉ် Report</h3>
+<p class="muted">ရွေးထားသောလ၏ စာရင်းကို CSV ဖိုင်အဖြစ် ထုတ်ယူနိုင်သည်။ Excel မှာ ဖွင့်နိုင်သည်။</p>
+<button onclick="exportCSV()">CSV Report ထုတ်မယ်</button>
+</div>
+<div class="card">
+<h3>သတိပြုရန်</h3>
+<p class="muted">ဒေတာများကို လက်ရှိဖုန်း Browser ၏ Local Storage တွင်သာ သိမ်းထားသည်။ App ကို ဖျက်ခြင်း၊ Browser Data ရှင်းခြင်းတို့ကြောင့် ဒေတာပျောက်နိုင်သည်။ Backup ပုံမှန်လုပ်ပါ။</p>
+</div>
+</section>
+
+<footer>Business Finance Pro • Offline Finance Manager</footer>
+</main>
+
+<script>
+const KEY="businessFinancePro_v2";
+const PROFILE="businessFinanceProfile_v2";
+let records=[];
+try{records=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(records))records=[]}catch(e){records=[]}
+
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const currentMonth=()=>today().slice(0,7);
+$("monthFilter").value=currentMonth();
+$("recordMonth").value=currentMonth();
+$("entryDate").value=today();
+
+function money(n){
+return "฿"+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function persist(){
+localStorage.setItem(KEY,JSON.stringify(records));
+}
+function saveProfile(){
+let name=$("businessName").value.trim();
+if(!name){alert("လုပ်ငန်းအမည်ထည့်ပါ");return}
+let p={name,type:$("businessType").value};
+localStorage.setItem(PROFILE,JSON.stringify(p));
+$("businessTitle").textContent=name;
+alert("လုပ်ငန်းအချက်အလက် သိမ်းပြီးပါပြီ");
+}
+function loadProfile(){
+try{
+let p=JSON.parse(localStorage.getItem(PROFILE)||"null");
+if(p){$("businessName").value=p.name||"";$("businessType").value=p.type||"အထွေထွေလုပ်ငန်း";$("businessTitle").textContent=p.name||"Business Finance Pro"}
+}catch(e){}
+}
+function showTab(id,btn){
+["dashboard","recordsPage","addPage","toolsPage"].forEach(x=>$(x).classList.add("hidden"));
+$(id).classList.remove("hidden");
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+if(id==="dashboard")renderDashboard();
+if(id==="recordsPage")renderRecords();
+}
+function saveRecord(){
+let id=$("editId").value;
+let note=$("entryNote").value.trim();
+let amount=Number($("entryAmount").value);
+let date=$("entryDate").value;
+if(!note||!Number.isFinite(amount)||amount<=0||!date){
+alert("အကြောင်းအရာ၊ ငွေပမာဏနှင့် ရက်စွဲ မှန်ကန်စွာထည့်ပါ");return;
+}
+let item={
+id:id||String(Date.now())+Math.random().toString(16).slice(2),
+type:$("entryType").value,
+note,amount,
+category:$("entryCategory").value,
+date
+};
+if(id){
+let i=records.findIndex(r=>r.id===id);
+if(i>=0)records[i]=item;
+}else records.push(item);
+persist();
+cancelEdit();
+renderAll();
+alert("စာရင်းသိမ်းပြီးပါပြီ");
+}
+function cancelEdit(){
+$("editId").value="";
+$("formTitle").textContent="ငွေစာရင်းအသစ်ထည့်ရန်";
+$("entryNote").value="";
+$("entryAmount").value="";
+$("entryDate").value=today();
+}
+function editRecord(id){
+let r=records.find(x=>x.id===id);if(!r)return;
+$("editId").value=r.id;
+$("entryType").value=r.type;
+$("entryNote").value=r.note;
+$("entryAmount").value=r.amount;
+$("entryCategory").value=r.category;
+$("entryDate").value=r.date;
+$("formTitle").textContent="စာရင်းပြင်ဆင်ရန်";
+showTab("addPage",document.querySelectorAll(".tabs button")[2]);
+}
+function deleteRecord(id){
+if(!confirm("ဒီစာရင်းကို ဖျက်မှာ သေချာပါသလား။"))return;
+records=records.filter(r=>r.id!==id);
+persist();renderAll();
+}
+function monthRecords(month){
+return records.filter(r=>r.date&&r.date.slice(0,7)===month);
+}
+function totals(list){
+let income=0,expense=0;
+list.forEach(r=>{if(r.type==="income")income+=Number(r.amount)||0;else expense+=Number(r.amount)||0});
+return {income,expense,profit:Math.max(0,income-expense),loss:Math.max(0,expense-income),balance:income-expense};
+}
+function renderDashboard(){
+let month=$("monthFilter").value||currentMonth();
+let list=monthRecords(month);
+let t=totals(list);
+$("totalIncome").textContent=money(t.income);
+$("totalExpense").textContent=money(t.expense);
+$("netProfit").textContent=money(t.profit);
+$("netLoss").textContent=money(t.loss);
+$("balance").textContent=money(t.balance);
+let six=[];
+let d=new Date(month+"-01T12:00:00");
+for(let i=5;i>=0;i--){
+let x=new Date(d.getFullYear(),d.getMonth()-i,1);
+let m=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0");
+six.push({month:m,...totals(monthRecords(m))});
+}
+let max=Math.max(1,...six.map(x=>Math.max(x.income,x.expense)));
+$("comparison").innerHTML=six.map(x=>{
+let label=x.month;
+return `<div class="bar-row">
+<div class="bar-label"><b>${label}</b><span>ဝင် ${money(x.income)} / ထွက် ${money(x.expense)}</span></div>
+<div class="bar-bg"><div class="bar inbar" style="width:${x.income/max*100}%"></div></div>
+<div class="bar-bg" style="margin-top:4px"><div class="bar exbar" style="width:${x.expense/max*100}%"></div></div>
+</div>`;
+}).join("");
+let cats={};
+list.filter(r=>r.type==="expense").forEach(r=>cats[r.category]=(cats[r.category]||0)+Number(r.amount));
+let entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+$("categoryReport").innerHTML=entries.length?entries.map(([name,value])=>
+`<div class="bar-row"><div class="bar-label"><b>${name}</b><span>${money(value)}</span></div><div class="bar-bg"><div class="bar exbar" style="width:${value/Math.max(1,t.expense)*100}%"></div></div></div>`
+).join(""):"ဒီလ အသုံးစရိတ်မရှိသေးပါ။";
+let recent=list.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+$("recentRecords").innerHTML=recent.length?recent.map(r=>recordHTML(r,false)).join(""):"စာရင်းမရှိသေးပါ။";
+}
+function recordHTML(r,actions=true){
+return `<div class="record"><div class="record-top">
+<div><div class="record-title">${escapeHTML(r.note)}</div><div class="muted">${escapeHTML(r.date)} • ${escapeHTML(r.category||"အခြား")}</div></div>
+<strong class="${r.type==="income"?"green":"red"}">${r.type==="income"?"+":"-"}${money(r.amount)}</strong>
+</div>${actions?`<div class="actions"><button class="small secondary" onclick="editRecord('${r.id}')">ပြင်မယ်</button><button class="small danger" onclick="deleteRecord('${r.id}')">ဖျက်မယ်</button></div>`:""}</div>`;
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function renderRecords(){
+let month=$("recordMonth").value||currentMonth();
+let list=monthRecords(month).slice().sort((a,b)=>b.date.localeCompare(a.date));
+$("allRecords").innerHTML=list.length?list.map(r=>recordHTML(r,true)).join(""):"ဒီလအတွက် စာရင်းမရှိသေးပါ။";
+}
+function renderAll(){renderDashboard();renderRecords()}
+function backupData(){
+let data={app:"Business Finance Pro",version:2,profile:localStorage.getItem(PROFILE),records};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+downloadBlob(blob,"BusinessFinance-Backup-"+today()+".json");
+}
+function restoreData(){
+let file=$("restoreFile").files[0];
+if(!file){alert("Backup JSON ဖိုင်ကို အရင်ရွေးပါ");return}
+let reader=new FileReader();
+reader.onload=()=>{
+try{
+let data=JSON.parse(reader.result);
+if(!Array.isArray(data.records))throw Error("Invalid backup");
+if(!confirm("လက်ရှိစာရင်းကို Backup ဖိုင်မှ စာရင်းဖြင့် အစားထိုးမည်။ ဆက်လုပ်မလား။"))return;
+records=data.records;
+persist();
+if(data.profile)localStorage.setItem(PROFILE,data.profile);
+loadProfile();renderAll();
+alert("Restore အောင်မြင်ပါပြီ");
+}catch(e){alert("Backup ဖိုင် မမှန်ကန်ပါ");}
+};
+reader.readAsText(file);
+}
+function exportCSV(){
+let month=$("monthFilter").value||currentMonth();
+let list=monthRecords(month);
+let rows=[["Date","Type","Description","Category","Amount"]];
+list.forEach(r=>rows.push([r.date,r.type,r.note,r.category,r.amount]));
+let csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"Finance-"+month+".csv");
+}
+function downloadBlob(blob,name){
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;a.download=name;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("monthFilter").addEventListener("change",renderDashboard);
+$("recordMonth").addEventListener("change",renderRecords);
+loadProfile();
+renderAll();
+</script>
+</body>
+</html>
