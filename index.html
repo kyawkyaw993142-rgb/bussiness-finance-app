@@ -402,6 +402,32 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.log(error));
   });
 }
+
+async function signIn() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const status = document.getElementById("authStatus");
+
+  if (!email || !password) {
+    status.textContent = "Please enter email and password.";
+    return;
+  }
+
+  status.textContent = "Logging in...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    status.textContent = error.message;
+    return;
+  }
+
+  status.textContent = "Login successful: " + data.user.email;
+}
+
 </script>
 </body>
 </html>
