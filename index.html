@@ -494,8 +494,7 @@ function showTab(tab){
  });
  if(tab==="dashboard")renderDashboard();
  if(tab==="records")renderRecords();
- if(tab==="add"){
-  editingId=null;
+ if(tab==="add" && !editingId){
   document.getElementById("recordType").disabled=false;
   document.getElementById("recordType").value="income";
   document.getElementById("amount").value="";
