@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Business Finance</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#172033}
+header{background:#142d4e;color:white;padding:22px}
+header h2{margin:0 0 8px}
+main{padding:16px;max-width:600px;margin:auto}
+.card{background:white;padding:18px;border-radius:15px;margin-bottom:14px;box-shadow:0 2px 9px #0000000c}
+.balance{font-size:30px;font-weight:bold;color:#19a56b}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats .card{margin:0}
+.income{color:#16a36a;font-weight:bold;font-size:20px}
+.expense{color:#e34b55;font-weight:bold;font-size:20px}
+input,select,button{width:100%;padding:13px;margin-top:10px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+button{background:#173d68;color:white;border:0;font-weight:bold}
+.item{padding:12px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:8px}
+.small{font-size:12px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h2>My Business Finance</h2>
+<div>လုပ်ငန်းငွေစာရင်းစနစ်</div>
+</header>
+<main>
+<div class="card">
+<div>လက်ကျန်ငွေ</div>
+<div class="balance" id="balance">฿0.00</div>
+</div>
+<div class="stats">
+<div class="card">
+<div>ဝင်ငွေ</div>
+<div class="income" id="income">฿0</div>
+</div>
+<div class="card">
+<div>အသုံးစရိတ်</div>
+<div class="expense" id="expense">฿0</div>
+</div>
+</div>
+<div class="card">
+<h3>စာရင်းအသစ်ထည့်ရန်</h3>
+<select id="type">
+<option value="income">ဝင်ငွေ</option>
+<option value="expense">အသုံးစရိတ်</option>
+</select>
+<input id="note" placeholder="အကြောင်းအရာ">
+<input id="amount" type="number" placeholder="ငွေပမာဏ">
+<button onclick="addRecord()">စာရင်းသိမ်းမယ်</button>
+</div>
+<div class="card">
+<h3>စာရင်းမှတ်တမ်း</h3>
+<div id="records">စာရင်းမရှိသေးပါ။</div>
+</div>
+</main>
+<script>
+let records=JSON.parse(localStorage.getItem("financeRecords")||"[]");
+function money(n){return "฿"+n.toLocaleString("en-US",{minimumFractionDigits:2})}
+function render(){
+let inc=0,exp=0;
+records.forEach(r=>{if(r.type==="income")inc+=r.amount;else exp+=r.amount});
+document.getElementById("income").textContent=money(inc);
+document.getElementById("expense").textContent=money(exp);
+document.getElementById("balance").textContent=money(inc-exp);
+let box=document.getElementById("records");
+box.innerHTML="";
+if(!records.length){box.textContent="စာရင်းမရှိသေးပါ။";return}
+records.slice().reverse().forEach(r=>{
+let div=document.createElement("div");
+div.className="item";
+let left=document.createElement("div");
+let title=document.createElement("strong");
+title.textContent=r.note;
+let date=document.createElement("div");
+date.className="small";
+date.textContent=r.date;
+left.append(title,date);
+let right=document.createElement("strong");
+right.style.color=r.type==="income"?"#16a36a":"#e34b55";
+right.textContent=(r.type==="income"?"+":"-")+money(r.amount);
+div.append(left,right);
+box.append(div);
+});
+}
+function addRecord(){
+let note=document.getElementById("note").value.trim();
+let amount=Number(document.getElementById("amount").value);
+let type=document.getElementById("type").value;
+if(!note||!Number.isFinite(amount)||amount<=0){alert("အကြောင်းအရာနဲ့ ငွေပမာဏ မှန်ကန်စွာထည့်ပါ");return}
+records.push({note,amount,type,date:new Date().toLocaleString()});
+localStorage.setItem("financeRecords",JSON.stringify(records));
+document.getElementById("note").value="";
+document.getElementById("amount").value="";
+render();
+}
+render();
+</script>
+</body>
+</html>
