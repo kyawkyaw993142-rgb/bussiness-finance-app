@@ -93,12 +93,28 @@ td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
   <h2 data-i18n="welcome">Welcome</h2>
   <p class="small" data-i18n="loginDesc">Sign in to your account</p>
   <div id="authMessage"></div>
-  <label data-i18n="email">Email</label>
-  <input id="email" type="email" autocomplete="username">
-  <label data-i18n="password">Password</label>
-  <input id="password" type="password" autocomplete="current-password">
-  <button class="primary" style="width:100%;margin-top:18px" onclick="login()" data-i18n="login">Login</button>
-  <button class="secondary" style="width:100%;margin-top:9px" onclick="signup()" data-i18n="signup">Create account</button>
+
+  <div class="row" style="margin:15px 0">
+   <button id="ownerLoginTab" class="primary" onclick="switchLoginMode('owner')">Owner Login</button>
+   <button id="staffLoginTab" class="secondary" onclick="switchLoginMode('staff')">Staff Login</button>
+  </div>
+
+  <div id="ownerLoginForm">
+   <label data-i18n="email">Email</label>
+   <input id="email" type="email" autocomplete="username">
+   <label data-i18n="password">Password</label>
+   <input id="password" type="password" autocomplete="current-password">
+   <button class="primary" style="width:100%;margin-top:18px" onclick="login()" data-i18n="login">Login</button>
+   <button class="secondary" style="width:100%;margin-top:9px" onclick="signup()" data-i18n="signup">Create account</button>
+  </div>
+
+  <div id="staffLoginForm" class="hidden">
+   <label>Staff ID</label>
+   <input id="staffLoginId" type="text" autocomplete="username" placeholder="Enter Staff ID">
+   <label>PIN (6 digits)</label>
+   <input id="staffLoginPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit PIN">
+   <button class="primary" style="width:100%;margin-top:18px" onclick="staffLogin()">Staff Login</button>
+  </div>
  </div>
 </section>
 
