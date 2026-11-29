@@ -556,7 +556,54 @@ async function createBusiness(){
  message("setupMessage",t("businessCreated"),"success");
  await loadMembership();
 }
+async function createStaff(){
+ if(userRole!=="owner"){
+  message("staffCreateMessage","Owner သာ ဝန်ထမ်းအကောင့် ဖန်တီးနိုင်သည်။","error");
+  return;
+ }
 
+ const staffId=document.getElementById("newStaffId").value.trim().toLowerCase();
+ const pin=document.getElementById("newStaffPin").value.trim();
+
+ if(!/^[a-z0-9_-]{3,30}$/.test(staffId)){
+  message("staffCreateMessage","Staff ID သည် အင်္ဂလိပ်အက္ခရာ၊ ဂဏန်း၊ _ သို့မဟုတ် - ဖြင့် ၃ လုံးမှ ၃၀ လုံးအထိ ဖြစ်ရမည်။","error");
+  return;
+ }
+
+ if(!/^\d{6}$/.test(pin)){
+  message("staffCreateMessage","PIN ကို ဂဏန်း ၆ လုံး ထည့်ပါ။","error");
+  return;
+ }
+
+ if(!businessId){
+  message("staffCreateMessage","Business ID မတွေ့ပါ။","error");
+  return;
+ }
+
+ message("staffCreateMessage","ဝန်ထမ်းအကောင့် ဖန်တီးနေသည်...");
+
+ const {data,error}=await db.functions.invoke("create-staff",{
+  body:{
+   businessId:businessId,
+   staffId:staffId,
+   pin:pin
+  }
+ });
+
+ if(error || !data?.success){
+  message(
+   "staffCreateMessage",
+   data?.error || error?.message || "အကောင့်ဖန်တီးမရပါ။",
+   "error"
+  );
+  return;
+ }
+
+ document.getElementById("newStaffId").value="";
+ document.getElementById("newStaffPin").value="";
+
+ message("staffCreateMessage","Staff အကောင့် ဖန်တီးပြီးပါပြီ။ Staff ID: "+staffId,"success");
+}
 async function loadRecords(){
  if(!businessId)return;
  let query=db.from("financial_records")
