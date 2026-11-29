@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,14 +8,12 @@
 <title>Business Finance Pro</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  --bg:#f3f4f6;--card:#fff;--text:#111827;
-  --muted:#6b7280;--primary:#2563eb;--border:#e5e7eb;
-  --green:#16a34a;--red:#dc2626;
+:root{
+ --bg:#f3f4f6;--card:#fff;--text:#111827;--muted:#6b7280;
+ --primary:#2563eb;--border:#e5e7eb;--green:#16a34a;--red:#dc2626;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,"Noto Sans Myanmar",sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Myanmar",sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px}
 .primary{background:var(--primary);color:white}
@@ -22,18 +21,15 @@ button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px}
 .secondary{background:#e5e7eb;color:#111827}
 .hidden{display:none!important}
 .container{max-width:1100px;margin:auto;padding:16px}
-.card{background:var(--card);border-radius:14px;padding:18px;
-margin-bottom:15px;box-shadow:0 2px 10px #00000008}
+.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 2px 10px #00000008}
 h1,h2,h3{margin-top:0}
 h1{font-size:23px}
 h2{font-size:19px}
 label{display:block;font-size:14px;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);
-border-radius:9px;background:white;color:#111827}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:white;color:#111827}
 textarea{min-height:65px}
 .header{background:#111827;color:white;padding:16px}
-.header-inner{max-width:1100px;margin:auto;display:flex;
-justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.header-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .header h1{margin:0;font-size:20px}
 .header select{width:auto;min-width:125px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -47,8 +43,7 @@ justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
 .nav button{background:#e5e7eb}
 .nav button.active{background:#2563eb;color:white}
-.record{border:1px solid var(--border);border-radius:10px;
-padding:13px;margin:10px 0}
+.record{border:1px solid var(--border);border-radius:10px;padding:13px;margin:10px 0}
 .record-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .record small{color:var(--muted)}
 .amount{font-weight:bold;font-size:18px}
@@ -57,10 +52,9 @@ padding:13px;margin:10px 0}
 .notice{padding:12px;border-radius:9px;margin:10px 0;background:#eff6ff;color:#1e40af}
 .error{background:#fee2e2;color:#991b1b}
 .success{background:#dcfce7;color:#166534}
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
 .small{font-size:13px;color:var(--muted)}
 .center{text-align:center}
+.business-picker{max-width:100%;margin-top:8px}
 @media(max-width:650px){
  .grid{grid-template-columns:1fr}
  .container{padding:10px}
@@ -79,7 +73,7 @@ td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
     <option value="my">🇲🇲 မြန်မာ</option>
     <option value="en">🇬🇧 English</option>
    </select>
-   <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
+   <button id="logoutBtn" class="secondary hidden" onclick="logout()">ထွက်ရန်</button>
   </div>
  </div>
 </div>
@@ -89,8 +83,8 @@ td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
 <!-- LOGIN -->
 <section id="loginView" class="hidden">
  <div class="card" style="max-width:430px;margin:35px auto">
-  <h2 data-i18n="welcome">Welcome</h2>
-  <p class="small" data-i18n="loginDesc">Sign in to your account</p>
+  <h2 data-i18n="welcome">ကြိုဆိုပါတယ်</h2>
+  <p class="small" data-i18n="loginDesc">သင့်အကောင့်သို့ ဝင်ရောက်ပါ</p>
   <div id="authMessage"></div>
 
   <div class="row" style="margin:15px 0">
@@ -99,12 +93,12 @@ td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
   </div>
 
   <div id="ownerLoginForm">
-   <label data-i18n="email">Email</label>
+   <label data-i18n="email">အီးမေးလ်</label>
    <input id="email" type="email" autocomplete="username">
-   <label data-i18n="password">Password</label>
+   <label data-i18n="password">စကားဝှက်</label>
    <input id="password" type="password" autocomplete="current-password">
    <button class="primary" style="width:100%;margin-top:18px" onclick="login()" data-i18n="login">Login</button>
-   <button class="secondary" style="width:100%;margin-top:9px" onclick="signup()" data-i18n="signup">Create account</button>
+   <button class="secondary" style="width:100%;margin-top:9px" onclick="signup()" data-i18n="signup">အကောင့်အသစ်ဖွင့်ရန်</button>
   </div>
 
   <div id="staffLoginForm" class="hidden">
@@ -120,62 +114,65 @@ td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
 <!-- BUSINESS SETUP -->
 <section id="setupView" class="hidden">
  <div class="card" style="max-width:500px;margin:35px auto">
-  <h2 data-i18n="setupTitle">Set up your business</h2>
-  <p data-i18n="setupDesc">Enter your business name to get started.</p>
+  <h2 data-i18n="setupTitle">လုပ်ငန်းသတ်မှတ်ခြင်း</h2>
+  <p data-i18n="setupDesc">လုပ်ငန်းအမည်ထည့်ပါ။</p>
   <div id="setupMessage"></div>
-  <label data-i18n="businessName">Business name</label>
+  <label data-i18n="businessName">လုပ်ငန်းအမည်</label>
   <input id="businessName">
-  <button class="primary" style="width:100%;margin-top:15px"
-   onclick="createBusiness()" data-i18n="createBusiness">Create business</button>
+  <button class="primary" style="width:100%;margin-top:15px" onclick="createBusiness()" data-i18n="createBusiness">လုပ်ငန်းဖန်တီးမည်</button>
  </div>
 </section>
 
 <!-- APP -->
 <section id="appView" class="hidden">
+
  <div class="card">
   <div class="row">
    <div>
-    <small data-i18n="business">Business</small>
+    <small data-i18n="business">လုပ်ငန်း</small>
     <h2 id="businessTitle" style="margin:5px 0"></h2>
+    <select id="businessPicker" class="business-picker hidden" onchange="switchBusiness(this.value)"></select>
    </div>
    <div style="text-align:right">
-    <small data-i18n="accountRole">Account role</small>
+    <small data-i18n="accountRole">အကောင့်အမျိုးအစား</small>
     <div><strong id="roleTitle"></strong></div>
    </div>
   </div>
  </div>
 
  <div class="nav">
-  <button id="tabDashboard" class="active ownerOnly" onclick="showTab('dashboard')" data-i18n="dashboard">Dashboard</button>
-  <button id="tabRecords" onclick="showTab('records')" data-i18n="records">Records</button>
-  <button id="tabAdd" onclick="showTab('add')" data-i18n="addRecord">Add record</button>
-  <button id="tabTools" class="ownerOnly" onclick="showTab('tools')" data-i18n="tools">Tools</button>
+  <button id="tabDashboard" class="active ownerOnly" onclick="showTab('dashboard')" data-i18n="dashboard">ပင်မစာမျက်နှာ</button>
+  <button id="tabRecords" onclick="showTab('records')" data-i18n="records">စာရင်းများ</button>
+  <button id="tabAdd" onclick="showTab('add')" data-i18n="addRecord">စာရင်းအသစ်ထည့်ရန်</button>
+  <button id="tabTools" class="ownerOnly" onclick="showTab('tools')" data-i18n="tools">လုပ်ဆောင်ချက်များ</button>
  </div>
 
  <!-- DASHBOARD -->
  <div id="dashboardTab" class="ownerOnly">
   <div class="grid">
    <div class="card stat">
-    <small data-i18n="totalIncome">Total income</small>
+    <small data-i18n="totalIncome">စုစုပေါင်းအဝင်</small>
     <strong class="green" id="totalIncome">0</strong>
    </div>
    <div class="card stat">
-    <small data-i18n="totalExpense">Total expense</small>
+    <small data-i18n="totalExpense">စုစုပေါင်းအထွက်</small>
     <strong class="red" id="totalExpense">0</strong>
    </div>
    <div class="card stat">
-    <small data-i18n="balance">Balance</small>
+    <small data-i18n="balance">လက်ကျန်ငွေ</small>
     <strong id="balance">0</strong>
    </div>
   </div>
+
   <div class="card">
-   <h2 data-i18n="monthlySummary">Monthly summary</h2>
-   <label data-i18n="selectMonth">Select month</label>
+   <h2 data-i18n="monthlySummary">လစဉ်အကျဉ်းချုပ်</h2>
+   <label data-i18n="selectMonth">လရွေးပါ</label>
    <input type="month" id="monthFilter" onchange="renderDashboard()">
    <div id="monthSummary"></div>
   </div>
+
   <div class="card">
-   <h2 data-i18n="recentRecords">Recent records</h2>
+   <h2 data-i18n="recentRecords">နောက်ဆုံးစာရင်းများ</h2>
    <div id="recentRecords"></div>
   </div>
  </div>
@@ -183,18 +180,18 @@ td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
  <!-- RECORDS -->
  <div id="recordsTab" class="hidden">
   <div class="card">
-   <h2 data-i18n="allRecords">Financial records</h2>
+   <h2 data-i18n="allRecords">ငွေစာရင်းအားလုံး</h2>
    <div class="row">
     <div>
-     <label data-i18n="filterType">Record type</label>
+     <label data-i18n="filterType">စာရင်းအမျိုးအစား</label>
      <select id="filterType" onchange="renderRecords()">
-      <option value="all" data-i18n="all">All</option>
-      <option value="income" data-i18n="income">Income</option>
-      <option value="expense" data-i18n="expense">Expense</option>
+      <option value="all" data-i18n="all">အားလုံး</option>
+      <option value="income" data-i18n="income">အဝင်</option>
+      <option value="expense" data-i18n="expense">အထွက်</option>
      </select>
     </div>
     <div>
-     <label data-i18n="filterMonth">Month</label>
+     <label data-i18n="filterMonth">လအလိုက်ရွေးရန်</label>
      <input type="month" id="recordsMonth" onchange="renderRecords()">
     </div>
    </div>
@@ -205,69 +202,70 @@ td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
  <!-- ADD RECORD -->
  <div id="addTab" class="hidden">
   <div class="card">
-   <h2 data-i18n="addRecord">Add record</h2>
+   <h2 id="addHeading" data-i18n="addRecord">စာရင်းအသစ်ထည့်ရန်</h2>
    <div id="recordMessage"></div>
-   <label data-i18n="recordType">Type</label>
+
+   <label data-i18n="recordType">စာရင်းအမျိုးအစား</label>
    <select id="recordType">
-    <option value="income" data-i18n="income">Income</option>
-    <option value="expense" data-i18n="expense">Expense</option>
+    <option value="income" data-i18n="income">အဝင်</option>
+    <option value="expense" data-i18n="expense">အထွက်</option>
    </select>
-   <label data-i18n="amount">Amount</label>
+
+   <label data-i18n="amount">ငွေပမာဏ</label>
    <input id="amount" type="number" min="0.01" step="0.01">
-   <label data-i18n="category">Category</label>
-   <input id="category" placeholder="e.g. Sales / Rent">
-   <label data-i18n="note">Description</label>
+
+   <label data-i18n="category">အမျိုးအစား</label>
+   <input id="category" placeholder="ဥပမာ - အရောင်း / အိမ်ငှားခ">
+
+   <label data-i18n="note">အသေးစိတ်ဖော်ပြချက်</label>
    <textarea id="note"></textarea>
-   <label data-i18n="date">Date</label>
+
+   <label data-i18n="date">ရက်စွဲ</label>
    <input id="recordDate" type="date">
-   <button class="primary" style="width:100%;margin-top:16px"
-    onclick="saveRecord()" data-i18n="save">Save record</button>
+
+   <p class="small" data-i18n="timeAuto">သိမ်းဆည်းသည့်အချိန်ကို အလိုအလျောက် မှတ်တမ်းတင်ပါမည်။</p>
+
+   <button class="primary" id="saveRecordBtn" style="width:100%;margin-top:16px" onclick="saveRecord()" data-i18n="save">စာရင်းသိမ်းမည်</button>
+   <button class="secondary hidden" id="cancelEditBtn" style="width:100%;margin-top:8px" onclick="cancelEdit()" data-i18n="cancel">မလုပ်တော့ပါ</button>
   </div>
  </div>
 
  <!-- OWNER TOOLS -->
  <div id="toolsTab" class="hidden ownerOnly">
+
   <div class="card">
-   <h2 data-i18n="tools">Tools</h2>
-   <p data-i18n="backupDesc">Download your business records.</p>
-   <button class="primary" onclick="downloadJSON()" data-i18n="backup">Download JSON backup</button>
-   <button class="secondary" onclick="downloadCSV()" data-i18n="exportCSV">Export CSV</button>
+   <h2 data-i18n="businessSettings">လုပ်ငန်းအမည် ပြင်ဆင်ရန်</h2>
+   <label data-i18n="businessName">လုပ်ငန်းအမည်</label>
+   <input id="businessNameEdit" type="text">
+   <button class="primary" style="width:100%;margin-top:12px" onclick="saveBusinessName()" data-i18n="saveBusinessName">လုပ်ငန်းအမည် သိမ်းမည်</button>
+   <div id="businessNameMessage"></div>
+  </div>
+
+  <div class="card">
+   <h2 data-i18n="tools">လုပ်ဆောင်ချက်များ</h2>
+   <p data-i18n="backupDesc">လုပ်ငန်းစာရင်းများကို ဒေါင်းလုဒ်လုပ်ပါ။</p>
+   <button class="primary" onclick="downloadJSON()" data-i18n="backup">JSON Backup ဒေါင်းလုဒ်</button>
+   <button class="secondary" onclick="downloadCSV()" data-i18n="exportCSV">CSV ထုတ်ယူရန်</button>
   </div>
 
   <div class="card">
    <h2>ဝန်ထမ်းအကောင့်ဖန်တီးရန် / Create Staff Account</h2>
-
    <label>Staff ID (3–30 characters)</label>
-   <input id="newStaffId" type="text"
-    placeholder="ဥပမာ STAFF001"
-    autocomplete="off">
-
+   <input id="newStaffId" type="text" placeholder="ဥပမာ STAFF001" autocomplete="off">
    <label>PIN (ဂဏန်း ၆ လုံး / 6 digits)</label>
-   <input id="newStaffPin" type="password"
-    inputmode="numeric" maxlength="6"
-    placeholder="Enter 6-digit PIN"
-    autocomplete="new-password">
-
-   <button class="primary"
-    style="width:100%;margin-top:15px"
-    onclick="createStaff()">
-    ဝန်ထမ်းအကောင့်ဖန်တီးမယ် / Create Staff
-   </button>
-
+   <input id="newStaffPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit PIN" autocomplete="new-password">
+   <button class="primary" style="width:100%;margin-top:15px" onclick="createStaff()">ဝန်ထမ်းအကောင့်ဖန်တီးမယ် / Create Staff</button>
    <div id="staffCreateMessage"></div>
-
-   <p class="small">
-    Staff ID တစ်ခုကို လုပ်ငန်းအားလုံးမှာ တစ်ကြိမ်သာ အသုံးပြုနိုင်သည်။
-   </p>
+   <p class="small">Staff ID တစ်ခုကို လုပ်ငန်းအားလုံးမှာ တစ်ကြိမ်သာ အသုံးပြုနိုင်သည်။</p>
   </div>
 
   <div class="card">
-   <h2 data-i18n="accountInfo">Account information</h2>
+   <h2 data-i18n="accountInfo">အကောင့်အချက်အလက်</h2>
    <p id="accountEmail" class="small"></p>
   </div>
  </div>
-</section>
 
+</section>
 </div>
 
 <script>
@@ -282,8 +280,7 @@ const translations = {
   loginDesc:"သင့်အကောင့်သို့ ဝင်ရောက်ပါ",
   email:"အီးမေးလ်",password:"စကားဝှက်",login:"လော့ဂ်အင်",
   signup:"အကောင့်အသစ်ဖွင့်ရန်",logout:"ထွက်ရန်",
-  setupTitle:"လုပ်ငန်းသတ်မှတ်ခြင်း",
-  setupDesc:"သင့်လုပ်ငန်းအမည်ကို ထည့်ပါ။",
+  setupTitle:"လုပ်ငန်းသတ်မှတ်ခြင်း",setupDesc:"သင့်လုပ်ငန်းအမည်ကို ထည့်ပါ။",
   businessName:"လုပ်ငန်းအမည်",createBusiness:"လုပ်ငန်းဖန်တီးမည်",
   business:"လုပ်ငန်း",accountRole:"အကောင့်အမျိုးအစား",
   owner:"ပိုင်ရှင်",staff:"ဝန်ထမ်း",
@@ -295,25 +292,31 @@ const translations = {
   allRecords:"ငွေစာရင်းအားလုံး",filterType:"စာရင်းအမျိုးအစား",
   all:"အားလုံး",income:"အဝင်",expense:"အထွက်",
   filterMonth:"လအလိုက်ရွေးရန်",recordType:"စာရင်းအမျိုးအစား",
-  amount:"ငွေပမာဏ",category:"အမျိုးအစား",
-  note:"အသေးစိတ်ဖော်ပြချက်",date:"ရက်စွဲ",
-  save:"စာရင်းသိမ်းမည်",backupDesc:"သင့်လုပ်ငန်းစာရင်းများကို ဒေါင်းလုဒ်လုပ်ပါ။",
+  amount:"ငွေပမာဏ",category:"အမျိုးအစား",note:"အသေးစိတ်ဖော်ပြချက်",
+  date:"ရက်စွဲ",save:"စာရင်းသိမ်းမည်",
+  backupDesc:"သင့်လုပ်ငန်းစာရင်းများကို ဒေါင်းလုဒ်လုပ်ပါ။",
   backup:"JSON Backup ဒေါင်းလုဒ်",exportCSV:"CSV ထုတ်ယူရန်",
   accountInfo:"အကောင့်အချက်အလက်",
-  staffInfo:"ဝန်ထမ်းအကောင့်များကို ပိုင်ရှင်က လုံခြုံစွာ ဖန်တီးသတ်မှတ်ရပါမည်။",
-  edit:"ပြင်ရန်",delete:"ဖျက်ရန်",confirmDelete:"ဒီစာရင်းကို ဖျက်မှာ သေချာပါသလား။",
+  edit:"ပြင်ရန်",delete:"ဖျက်ရန်",cancel:"မလုပ်တော့ပါ",
+  confirmDelete:"ဒီစာရင်းကို ဖျက်မှာ သေချာပါသလား။",
   saved:"စာရင်းသိမ်းပြီးပါပြီ။",deleted:"စာရင်းဖျက်ပြီးပါပြီ။",
   updated:"ပြင်ဆင်ပြီးပါပြီ။",noRecords:"စာရင်းမရှိသေးပါ။",
-  loginFailed:"ဝင်ရောက်မှု မအောင်မြင်ပါ။ အီးမေးလ်နဲ့ စကားဝှက်စစ်ပါ။",
-  signupSuccess:"အကောင့်ဖွင့်ရန် တောင်းဆိုပြီးပါပြီ။ အီးမေးလ်အတည်ပြုရန် လိုနိုင်ပါတယ်။",
+  loginFailed:"ဝင်ရောက်မှု မအောင်မြင်ပါ။",
+  signupSuccess:"အကောင့်ဖွင့်ရန် တောင်းဆိုပြီးပါပြီ။",
   businessCreated:"လုပ်ငန်းဖန်တီးပြီးပါပြီ။",
-  businessError:"လုပ်ငန်းဖန်တီးမရပါ။ Database permission / RLS ကို စစ်ဆေးရန်လိုပါတယ်။",
+  businessError:"လုပ်ငန်းဖန်တီးမရပါ။ Database permission / RLS ကို စစ်ဆေးပါ။",
   loadError:"ဒေတာရယူမရပါ။ Supabase Permission / RLS ကို စစ်ဆေးပါ။",
   enterAmount:"မှန်ကန်သော ငွေပမာဏထည့်ပါ။",
   enterBusiness:"လုပ်ငန်းအမည်ထည့်ပါ။",
   ownerOnly:"ပိုင်ရှင်သာ လုပ်ဆောင်နိုင်ပါသည်။",
   monthlyIncome:"လအလိုက်အဝင်",monthlyExpense:"လအလိုက်အထွက်",
   monthlyBalance:"လအလိုက်လက်ကျန်",noBusiness:"လုပ်ငန်းမတွေ့ပါ။",
+  timeAuto:"သိမ်းဆည်းသည့်အချိန်ကို အလိုအလျောက် မှတ်တမ်းတင်ပါမည်။",
+  businessSettings:"လုပ်ငန်းအမည် ပြင်ဆင်ရန်",
+  saveBusinessName:"လုပ်ငန်းအမည် သိမ်းမည်",
+  businessNameSaved:"လုပ်ငန်းအမည် ပြောင်းလဲပြီးပါပြီ။",
+  businessNameError:"လုပ်ငန်းအမည် ပြောင်းမရပါ။",
+  creator:"စာရင်းသွင်းသူ",
   authExpired:"အကောင့်အခြေအနေ ပြောင်းလဲသွားပါသည်။ ပြန်ဝင်ပါ။"
  },
  en:{
@@ -321,8 +324,7 @@ const translations = {
   loginDesc:"Sign in to your account",
   email:"Email",password:"Password",login:"Login",
   signup:"Create account",logout:"Logout",
-  setupTitle:"Business setup",
-  setupDesc:"Enter your business name to get started.",
+  setupTitle:"Business setup",setupDesc:"Enter your business name to get started.",
   businessName:"Business name",createBusiness:"Create business",
   business:"Business",accountRole:"Account role",
   owner:"Owner",staff:"Staff",
@@ -334,13 +336,13 @@ const translations = {
   allRecords:"Financial records",filterType:"Record type",
   all:"All",income:"Income",expense:"Expense",
   filterMonth:"Filter by month",recordType:"Record type",
-  amount:"Amount",category:"Category",
-  note:"Description",date:"Date",
-  save:"Save record",backupDesc:"Download your business records.",
+  amount:"Amount",category:"Category",note:"Description",
+  date:"Date",save:"Save record",
+  backupDesc:"Download your business records.",
   backup:"Download JSON backup",exportCSV:"Export CSV",
   accountInfo:"Account information",
-  staffInfo:"Staff accounts must be created and assigned securely by the business owner.",
-  edit:"Edit",delete:"Delete",confirmDelete:"Are you sure you want to delete this record?",
+  edit:"Edit",delete:"Delete",cancel:"Cancel",
+  confirmDelete:"Are you sure you want to delete this record?",
   saved:"Record saved.",deleted:"Record deleted.",
   updated:"Record updated.",noRecords:"No records found.",
   loginFailed:"Login failed. Check your email and password.",
@@ -353,44 +355,65 @@ const translations = {
   ownerOnly:"Only the owner can do this.",
   monthlyIncome:"Monthly income",monthlyExpense:"Monthly expense",
   monthlyBalance:"Monthly balance",noBusiness:"No business found.",
+  timeAuto:"The save time will be recorded automatically.",
+  businessSettings:"Edit business name",
+  saveBusinessName:"Save business name",
+  businessNameSaved:"Business name updated.",
+  businessNameError:"Could not update business name.",
+  creator:"Entered by",
   authExpired:"Your session changed. Please sign in again."
  }
 };
 
-let lang = localStorage.getItem("bfp_language") || "my";
-let currentUser = null;
-let businessId = null;
-let businessName = "";
-let userRole = "";
-let records = [];
-let editingId = null;
+let lang=localStorage.getItem("bfp_language")||"my";
+let currentUser=null;
+let businessId=null;
+let businessName="";
+let userRole="";
+let currentStaffId="";
+let records=[];
+let editingId=null;
+let memberships=[];
+let businessMap={};
+let memberMap={};
 
-function t(key){return translations[lang][key] || key;}
+function t(key){return translations[lang][key]||key;}
+
+function localDateString(date=new Date()){
+ const y=date.getFullYear();
+ const m=String(date.getMonth()+1).padStart(2,"0");
+ const d=String(date.getDate()).padStart(2,"0");
+ return `${y}-${m}-${d}`;
+}
+
+function currentMonth(){
+ return localDateString().slice(0,7);
+}
 
 function changeLanguage(value){
- lang = value;
+ lang=value;
  localStorage.setItem("bfp_language",value);
- document.documentElement.lang = value === "my" ? "my" : "en";
+ document.documentElement.lang=value==="my"?"my":"en";
  applyLanguage();
  renderAll();
 }
 
 function applyLanguage(){
- document.getElementById("language").value = lang;
+ document.getElementById("language").value=lang;
  document.querySelectorAll("[data-i18n]").forEach(el=>{
   const key=el.getAttribute("data-i18n");
-  if(translations[lang][key]) el.textContent=t(key);
+  if(translations[lang][key])el.textContent=t(key);
  });
  document.getElementById("logoutBtn").textContent=t("logout");
 }
 
 function message(id,text,type="notice"){
  const el=document.getElementById(id);
- if(el) el.innerHTML = `<div class="notice ${type}">${escapeHTML(text)}</div>`;
+ if(el)el.innerHTML=`<div class="notice ${type}">${escapeHTML(text)}</div>`;
 }
 
 function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
+ return String(value??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
@@ -402,34 +425,34 @@ function showView(view){
  document.getElementById("logoutBtn").classList.toggle("hidden",view==="loginView");
 }
 
-async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- if(!email || !password){message("authMessage",t("loginFailed"),"error");return;}
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error){message("authMessage",error.message,"error");return;}
- await startApp();
-}
-
 function switchLoginMode(mode){
  document.getElementById("ownerLoginForm").classList.toggle("hidden",mode!=="owner");
  document.getElementById("staffLoginForm").classList.toggle("hidden",mode!=="staff");
-
- document.getElementById("ownerLoginTab").className=
-  mode==="owner"?"primary":"secondary";
-
- document.getElementById("staffLoginTab").className=
-  mode==="staff"?"primary":"secondary";
-
+ document.getElementById("ownerLoginTab").className=mode==="owner"?"primary":"secondary";
+ document.getElementById("staffLoginTab").className=mode==="staff"?"primary":"secondary";
  document.getElementById("authMessage").innerHTML="";
 }
 
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){
+  message("authMessage",t("loginFailed"),"error");
+  return;
+ }
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){
+  message("authMessage",error.message,"error");
+  return;
+ }
+ await startApp();
+}
 
 async function staffLogin(){
  const staffId=document.getElementById("staffLoginId").value.trim();
  const pin=document.getElementById("staffLoginPin").value.trim();
 
- if(!staffId || !/^\d{6}$/.test(pin)){
+ if(!staffId||!/^\d{6}$/.test(pin)){
   message("authMessage","Staff ID နှင့် PIN ၆ လုံး မှန်ကန်စွာထည့်ပါ။","error");
   return;
  }
@@ -440,15 +463,15 @@ async function staffLogin(){
   body:{staffId:staffId,pin:pin}
  });
 
- if(error || !data?.success || !data?.session){
-  let errorMessage=data?.error || "";
+ if(error||!data?.success||!data?.session){
+  let errorMessage=data?.error||"";
   if(error?.context){
    try{
     const response=await error.context.clone().json();
-    errorMessage=response.error || response.message || errorMessage;
+    errorMessage=response.error||response.message||errorMessage;
    }catch(e){}
   }
-  message("authMessage",errorMessage || error?.message || "Staff Login မအောင်မြင်ပါ။","error");
+  message("authMessage",errorMessage||error?.message||"Staff Login မအောင်မြင်ပါ။","error");
   return;
  }
 
@@ -466,34 +489,44 @@ async function staffLogin(){
  await startApp();
 }
 
-
 async function signup(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
- if(!email || password.length<6){
+ if(!email||password.length<6){
   message("authMessage","Enter an email and a password with at least 6 characters.","error");
   return;
  }
  const {error}=await db.auth.signUp({email,password});
- if(error){message("authMessage",error.message,"error");return;}
+ if(error){
+  message("authMessage",error.message,"error");
+  return;
+ }
  message("authMessage",t("signupSuccess"),"success");
 }
 
-async function logout(){
- await db.auth.signOut();
+function resetAppState(){
  currentUser=null;
  businessId=null;
  businessName="";
  userRole="";
+ currentStaffId="";
  records=[];
+ memberships=[];
+ businessMap={};
+ memberMap={};
  editingId=null;
+}
+
+async function logout(){
+ await db.auth.signOut();
+ resetAppState();
  showView("loginView");
  switchLoginMode("owner");
 }
 
 async function startApp(){
  const {data:{session},error}=await db.auth.getSession();
- if(error || !session){
+ if(error||!session){
   showView("loginView");
   return;
  }
@@ -501,66 +534,119 @@ async function startApp(){
  await loadMembership();
 }
 
+/* Load every active membership for the signed-in user. */
 async function loadMembership(){
+ if(!currentUser)return;
+
  const {data:members,error}=await db
   .from("business_members")
-  .select("business_id,role,active")
+  .select("business_id,role,active,staff_id")
   .eq("user_id",currentUser.id)
   .eq("active",true);
 
  if(error){
   showView("setupView");
-  message("setupMessage",t("loadError"),"error");
+  message("setupMessage",t("loadError")+": "+error.message,"error");
   return;
  }
 
- if(!members || members.length===0){
+ memberships=members||[];
+
+ if(!memberships.length){
+  businessId=null;
   showView("setupView");
   return;
  }
 
- const member=members[0];
- businessId=member.business_id;
- userRole=member.role;
+ const ids=[...new Set(memberships.map(m=>m.business_id))];
 
- const {data:business,error:businessError}=await db
+ const {data:businesses,error:businessError}=await db
   .from("businesses")
   .select("id,name")
-  .eq("id",businessId)
-  .maybeSingle();
+  .in("id",ids);
 
- if(businessError || !business){
+ if(businessError){
   showView("setupView");
-  message("setupMessage",t("loadError"),"error");
+  message("setupMessage",t("loadError")+": "+businessError.message,"error");
   return;
  }
 
- businessName=business.name;
+ businessMap={};
+ (businesses||[]).forEach(b=>businessMap[b.id]=b);
+
+ const selected=memberships.find(m=>m.business_id===businessId)||memberships[0];
+
+ await selectBusiness(selected.business_id);
+}
+
+async function selectBusiness(id){
+ const member=memberships.find(m=>m.business_id===id);
+ const business=businessMap[id];
+
+ if(!member||!business){
+  message("recordMessage",t("noBusiness"),"error");
+  return;
+ }
+
+ businessId=id;
+ userRole=member.role;
+ currentStaffId=member.staff_id||"";
+ businessName=business.name||"";
+
  document.getElementById("businessTitle").textContent=businessName;
  document.getElementById("roleTitle").textContent=
   userRole==="owner"?t("owner"):t("staff");
- document.getElementById("accountEmail").textContent=currentUser.email || "";
 
- // Owner-only areas are hidden from Staff.
+ document.getElementById("businessNameEdit").value=businessName;
+ document.getElementById("accountEmail").textContent=currentUser?.email||"";
+
+ const picker=document.getElementById("businessPicker");
+ picker.innerHTML="";
+
+ if(memberships.length>1){
+  memberships.forEach(m=>{
+   const b=businessMap[m.business_id];
+   if(!b)return;
+   const option=document.createElement("option");
+   option.value=m.business_id;
+   option.textContent=b.name||m.business_id;
+   picker.appendChild(option);
+  });
+  picker.value=id;
+  picker.classList.remove("hidden");
+ }else{
+  picker.classList.add("hidden");
+ }
+
  document.querySelectorAll(".ownerOnly").forEach(el=>{
   el.classList.toggle("hidden",userRole!=="owner");
  });
 
  showView("appView");
  await loadRecords();
-
- // Owner starts at Dashboard. Staff starts at Records.
  showTab(userRole==="owner"?"dashboard":"records");
 }
 
+async function switchBusiness(id){
+ if(!id||id===businessId)return;
+ editingId=null;
+ await selectBusiness(id);
+}
+
+/* Create a new business. The existing database trigger creates owner membership. */
 async function createBusiness(){
  if(!currentUser)return;
- const name=document.getElementById("businessName").value.trim();
- if(!name){message("setupMessage",t("enterBusiness"),"error");return;}
 
- const {error}=await db.from("businesses").insert({name:name});
+ const name=document.getElementById("businessName").value.trim();
+ if(!name){
+  message("setupMessage",t("enterBusiness"),"error");
+  return;
+ }
+
+ const {error}=await db.from("businesses").insert({name});
+
  if(error){
-  message("setupMessage",error.message || t("businessError"),"error");
+  message("setupMessage",error.message||t("businessError"),"error");
   return;
  }
 
@@ -568,9 +654,46 @@ async function createBusiness(){
  await loadMembership();
 }
 
+/* Owner can rename only the currently selected business. */
+async function saveBusinessName(){
+ if(userRole!=="owner"){
+  message("businessNameMessage",t("ownerOnly"),"error");
+  return;
+ }
+
+ const name=document.getElementById("businessNameEdit").value.trim();
+ if(!name){
+  message("businessNameMessage",t("enterBusiness"),"error");
+  return;
+ }
+
+ const {data,error}=await db.from("businesses")
+  .update({name})
+  .eq("id",businessId)
+  .select("id,name")
+  .maybeSingle();
+
+ if(error||!data){
+  message("businessNameMessage",
+   error?.message||t("businessNameError"),"error");
+  return;
+ }
+
+ businessName=data.name;
+ businessMap[businessId]=data;
+ document.getElementById("businessTitle").textContent=businessName;
+ document.getElementById("businessNameEdit").value=businessName;
+
+ const option=[...document.getElementById("businessPicker").options]
+  .find(o=>o.value===businessId);
+ if(option)option.textContent=businessName;
+
+ message("businessNameMessage",t("businessNameSaved"),"success");
+}
+
 async function createStaff(){
  if(userRole!=="owner"){
-  message("staffCreateMessage","Owner သာ ဝန်ထမ်းအကောင့် ဖန်တီးနိုင်သည်။","error");
+  message("staffCreateMessage",t("ownerOnly"),"error");
   return;
  }
 
@@ -594,91 +717,87 @@ async function createStaff(){
 
  message("staffCreateMessage","ဝန်ထမ်းအကောင့် ဖန်တီးနေသည်...");
 
- const {data,error}=await 
-db.functions.invoke("creat-staff-V2",{
-  body:{
-   businessId:businessId,
-   staffId:staffId,
-   pin:pin
-  }
+ const {data,error}=await db.functions.invoke("creat-staff-V2",{
+  body:{businessId,staffId,pin}
  });
 
- if(error || !data?.success){
-  let errorMessage = data?.error || "";
-
+ if(error||!data?.success){
+  let errorMessage=data?.error||"";
   if(error?.context){
-    try{
-      const response = await error.context.clone().json();
-      errorMessage = response.error || response.message || errorMessage;
-    }catch(e){}
+   try{
+    const response=await error.context.clone().json();
+    errorMessage=response.error||response.message||errorMessage;
+   }catch(e){}
   }
-
-  message(
-    "staffCreateMessage",
-    errorMessage || error?.message || "အကောင့်ဖန်တီးမရပါ။",
-    "error"
-  );
+  message("staffCreateMessage",errorMessage||error?.message||"အကောင့်ဖန်တီးမရပါ။","error");
   return;
-}
+ }
 
  document.getElementById("newStaffId").value="";
  document.getElementById("newStaffPin").value="";
-
  message("staffCreateMessage","Staff အကောင့် ဖန်တီးပြီးပါပြီ။ Staff ID: "+staffId,"success");
 }
 
+/* Load records only for the selected business. Staff sees only their own records. */
 async function loadRecords(){
- if(!businessId)return;
+ if(!businessId||!currentUser)return;
+
  let query=db.from("financial_records")
   .select("*")
   .eq("business_id",businessId)
   .order("date",{ascending:false})
   .order("created_at",{ascending:false});
 
- // Staff can see only their own records.
  if(userRole!=="owner"){
   query=query.eq("created_by",currentUser.id);
  }
 
  const {data,error}=await query;
+
  if(error){
-  message("recordMessage",t("loadError"),"error");
+  message("recordMessage",t("loadError")+": "+error.message,"error");
   return;
  }
- records=data || [];
+
+ records=data||[];
+
+ /* Resolve staff names for older records that do not yet contain staff_id. */
+ const {data:members}=await db.from("business_members")
+  .select("user_id,staff_id,role")
+  .eq("business_id",businessId);
+
+ memberMap={};
+ (members||[]).forEach(m=>memberMap[m.user_id]=m);
+
  renderAll();
 }
 
 function showTab(tab){
- // Prevent Staff from opening Owner-only tabs.
- if(userRole!=="owner" && (tab==="dashboard" || tab==="tools")){
+ if(userRole!=="owner"&&(tab==="dashboard"||tab==="tools")){
   tab="records";
  }
 
  ["dashboard","records","add","tools"].forEach(name=>{
   const section=document.getElementById(name+"Tab");
-  if(section){
-   section.classList.toggle("hidden",name!==tab);
-  }
+  if(section)section.classList.toggle("hidden",name!==tab);
 
   const button=document.getElementById("tab"+name.charAt(0).toUpperCase()+name.slice(1));
-  if(button){
-   button.classList.toggle("active",name===tab);
-  }
+  if(button)button.classList.toggle("active",name===tab);
  });
 
- if(tab==="dashboard" && userRole==="owner")renderDashboard();
+ if(tab==="dashboard"&&userRole==="owner")renderDashboard();
  if(tab==="records")renderRecords();
 
- if(tab==="add" && !editingId){
+ if(tab==="add"&&!editingId){
   document.getElementById("recordType").disabled=false;
   document.getElementById("recordType").value="income";
   document.getElementById("amount").value="";
   document.getElementById("category").value="";
   document.getElementById("note").value="";
-  document.getElementById("recordDate").value=new Date().toISOString().slice(0,10);
-  document.querySelector("#addTab h2").textContent=t("addRecord");
-  document.querySelector("#addTab button.primary").textContent=t("save");
+  document.getElementById("recordDate").value=localDateString();
+  document.getElementById("addHeading").textContent=t("addRecord");
+  document.getElementById("saveRecordBtn").textContent=t("save");
+  document.getElementById("cancelEditBtn").classList.add("hidden");
  }
 }
 
@@ -688,21 +807,54 @@ function renderAll(){
 }
 
 function money(value){
- return Number(value||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+ return Number(value||0).toLocaleString(undefined,{
+  minimumFractionDigits:2,maximumFractionDigits:2
+ });
 }
 
-function monthOf(date){return String(date||"").slice(0,7);}
+function monthOf(date){
+ return String(date||"").slice(0,7);
+}
+
+/* Convert Supabase timestamp to the device's local date and time. */
+function formatCreatedAt(value){
+ if(!value)return "";
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "";
+ return date.toLocaleString(lang==="my"?"my-MM":"en-GB",{
+  year:"numeric",month:"2-digit",day:"2-digit",
+  hour:"2-digit",minute:"2-digit",second:"2-digit",
+  hour12:true
+ });
+}
+
+function creatorName(record){
+ if(record.staff_id)return record.staff_id;
+
+ const member=memberMap[record.created_by];
+ if(member){
+  if(member.role==="owner")return "Owner";
+  if(member.staff_id)return member.staff_id;
+ }
+
+ if(record.created_by===currentUser?.id&&userRole==="staff"){
+  return currentStaffId||"Staff";
+ }
+
+ return "Owner";
+}
 
 function renderDashboard(){
  if(userRole!=="owner")return;
 
- const month=document.getElementById("monthFilter").value ||
-  new Date().toISOString().slice(0,7);
+ const month=document.getElementById("monthFilter").value||currentMonth();
  document.getElementById("monthFilter").value=month;
 
  const list=records.filter(r=>monthOf(r.date)===month);
- const income=list.filter(r=>r.type==="income").reduce((s,r)=>s+Number(r.amount),0);
- const expense=list.filter(r=>r.type==="expense").reduce((s,r)=>s+Number(r.amount),0);
+ const income=list.filter(r=>r.type==="income")
+  .reduce((s,r)=>s+Number(r.amount),0);
+ const expense=list.filter(r=>r.type==="expense")
+  .reduce((s,r)=>s+Number(r.amount),0);
 
  document.getElementById("totalIncome").textContent=money(income);
  document.getElementById("totalExpense").textContent=money(expense);
@@ -722,11 +874,16 @@ function renderDashboard(){
 function recordHTML(r){
  const isIncome=r.type==="income";
  const canEdit=userRole==="owner";
+ const savedTime=formatCreatedAt(r.created_at);
+ const creator=creatorName(r);
+
  return `<div class="record">
   <div class="record-top">
    <div>
     <strong>${isIncome?"🟢":"🔴"} ${t(isIncome?"income":"expense")}</strong>
     <div class="small">${escapeHTML(r.date||"")}</div>
+    ${savedTime?`<div class="small">🕒 ${escapeHTML(savedTime)}</div>`:""}
+    <div class="small">${escapeHTML(t("creator"))}: <strong>${escapeHTML(creator)}</strong></div>
    </div>
    <div class="amount ${isIncome?"green":"red"}">
     ${isIncome?"+":"-"}${money(r.amount)}
@@ -745,48 +902,62 @@ function renderRecords(){
  const type=document.getElementById("filterType").value;
  const month=document.getElementById("recordsMonth").value;
  let list=records;
+
  if(type!=="all")list=list.filter(r=>r.type===type);
  if(month)list=list.filter(r=>monthOf(r.date)===month);
+
  document.getElementById("recordList").innerHTML=list.length
   ?list.map(recordHTML).join("")
   :`<p class="small">${t("noRecords")}</p>`;
 }
 
+/* Save new record; database default created_at=now() records the save time. */
 async function saveRecord(){
- if(!businessId || !currentUser)return;
+ if(!businessId||!currentUser)return;
+
  const amount=Number(document.getElementById("amount").value);
  if(!Number.isFinite(amount)||amount<=0){
-  message("recordMessage",t("enterAmount"),"error");return;
+  message("recordMessage",t("enterAmount"),"error");
+  return;
  }
 
- // Staff can add records but cannot update existing records.
- if(editingId && userRole!=="owner"){
+ if(editingId&&userRole!=="owner"){
   message("recordMessage",t("ownerOnly"),"error");
+  return;
+ }
+
+ if(userRole!=="owner"&&!currentStaffId){
+  message("recordMessage","Staff ID မတွေ့ပါ။ Logout လုပ်ပြီး ပြန်ဝင်ပါ။","error");
   return;
  }
 
  const data={
   business_id:businessId,
   type:document.getElementById("recordType").value,
-  amount:amount,
+  amount,
   category:document.getElementById("category").value.trim(),
   note:document.getElementById("note").value.trim(),
-  date:document.getElementById("recordDate").value,
+  date:document.getElementById("recordDate").value||localDateString(),
   created_by:currentUser.id
  };
- if(!data.date)data.date=new Date().toISOString().slice(0,10);
 
  let result;
- if(editingId && userRole==="owner"){
+
+ if(editingId&&userRole==="owner"){
+  /* Keep original created_by, staff_id and created_at when editing. */
   const {created_by,...updateData}=data;
   result=await db.from("financial_records")
-   .update(updateData).eq("id",editingId).eq("business_id",businessId);
+   .update(updateData)
+   .eq("id",editingId)
+   .eq("business_id",businessId);
  }else{
+  data.staff_id=userRole==="owner"?"Owner":currentStaffId;
   result=await db.from("financial_records").insert(data);
  }
 
  if(result.error){
-  message("recordMessage",result.error.message,"error");return;
+  message("recordMessage",result.error.message,"error");
+  return;
  }
 
  editingId=null;
@@ -797,26 +968,45 @@ async function saveRecord(){
 
 function editRecord(id){
  if(userRole!=="owner")return;
+
  const r=records.find(x=>x.id===id);
  if(!r)return;
+
  editingId=id;
  showTab("add");
+
  document.getElementById("recordType").value=r.type;
  document.getElementById("recordType").disabled=true;
  document.getElementById("amount").value=r.amount;
  document.getElementById("category").value=r.category||"";
  document.getElementById("note").value=r.note||"";
  document.getElementById("recordDate").value=r.date||"";
- document.querySelector("#addTab h2").textContent=t("edit");
- document.querySelector("#addTab button.primary").textContent=t("edit");
+
+ document.getElementById("addHeading").textContent=t("edit");
+ document.getElementById("saveRecordBtn").textContent=t("edit");
+ document.getElementById("cancelEditBtn").classList.remove("hidden");
+}
+
+function cancelEdit(){
+ editingId=null;
+ document.getElementById("recordType").disabled=false;
+ showTab("add");
 }
 
 async function deleteRecord(id){
  if(userRole!=="owner")return;
  if(!confirm(t("confirmDelete")))return;
+
  const {error}=await db.from("financial_records")
-  .delete().eq("id",id).eq("business_id",businessId);
- if(error){message("recordMessage",error.message,"error");return;}
+  .delete()
+  .eq("id",id)
+  .eq("business_id",businessId);
+
+ if(error){
+  message("recordMessage",error.message,"error");
+  return;
+ }
+
  message("recordMessage",t("deleted"),"success");
  await loadRecords();
 }
@@ -825,51 +1015,75 @@ function downloadFile(filename,content,type){
  const blob=new Blob([content],{type});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
- a.href=url;a.download=filename;a.click();
- URL.revokeObjectURL(url);
+ a.href=url;
+ a.download=filename;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function downloadJSON(){
  if(userRole!=="owner")return;
+
  const backup={
   app:"Business Finance Pro",
   business:businessName,
+  business_id:businessId,
   exportedAt:new Date().toISOString(),
-  records:records
+  records
  };
- downloadFile("business-finance-backup.json",
-  JSON.stringify(backup,null,2),"application/json");
+
+ downloadFile(
+  "business-finance-backup.json",
+  JSON.stringify(backup,null,2),
+  "application/json"
+ );
 }
 
 function downloadCSV(){
  if(userRole!=="owner")return;
- const rows=[["Date","Type","Amount","Category","Description"]];
+
+ const rows=[["Date","Saved time","Entered by","Type","Amount","Category","Description"]];
+
  records.forEach(r=>rows.push([
-  r.date,r.type,r.amount,r.category||"",r.note||""
+  r.date||"",
+  formatCreatedAt(r.created_at),
+  creatorName(r),
+  r.type,
+  r.amount,
+  r.category||"",
+  r.note||""
  ]));
+
  const csv=rows.map(row=>row.map(value=>
   '"'+String(value??"").replace(/"/g,'""')+'"'
  ).join(",")).join("\n");
- downloadFile("business-finance-records.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+
+ downloadFile(
+  "business-finance-records.csv",
+  "\uFEFF"+csv,
+  "text/csv;charset=utf-8"
+ );
 }
 
 async function init(){
  applyLanguage();
- document.getElementById("recordDate").value=new Date().toISOString().slice(0,10);
- document.getElementById("monthFilter").value=new Date().toISOString().slice(0,7);
+
+ document.getElementById("recordDate").value=localDateString();
+ document.getElementById("monthFilter").value=currentMonth();
 
  const {data:{session}}=await db.auth.getSession();
- if(session)await startApp();
- else showView("loginView");
+
+ if(session){
+  await startApp();
+ }else{
+  showView("loginView");
+ }
 
  db.auth.onAuthStateChange((event,session)=>{
   if(event==="SIGNED_OUT"){
-   currentUser=null;
-   businessId=null;
-   businessName="";
-   userRole="";
-   records=[];
-   editingId=null;
+   resetAppState();
    showView("loginView");
    switchLoginMode("owner");
   }
