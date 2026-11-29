@@ -424,6 +424,7 @@ function switchLoginMode(mode){
  document.getElementById("authMessage").innerHTML="";
 }
 
+
 async function staffLogin(){
  const staffId=document.getElementById("staffLoginId").value.trim();
  const pin=document.getElementById("staffLoginPin").value.trim();
@@ -433,12 +434,21 @@ async function staffLogin(){
   return;
  }
 
- const {data,error}=await db.functions.invoke("creat-staff-V2",{
-  body:{staffId,pin}
+ message("authMessage","Login ဝင်နေပါသည်...");
+
+ const {data,error}=await db.functions.invoke("staff-login",{
+  body:{staffId:staffId,pin:pin}
  });
 
- if(error || !data?.session){
-  message("authMessage",data?.error || error?.message || "Login မအောင်မြင်ပါ။","error");
+ if(error || !data?.success || !data?.session){
+  let errorMessage=data?.error || "";
+  if(error?.context){
+   try{
+    const response=await error.context.clone().json();
+    errorMessage=response.error || response.message || errorMessage;
+   }catch(e){}
+  }
+  message("authMessage",errorMessage || error?.message || "Staff Login မအောင်မြင်ပါ။","error");
   return;
  }
 
@@ -455,6 +465,7 @@ async function staffLogin(){
  document.getElementById("staffLoginPin").value="";
  await startApp();
 }
+
 
 async function signup(){
  const email=document.getElementById("email").value.trim();
