@@ -386,6 +386,51 @@ async function login(){
  await startApp();
 }
 
+function switchLoginMode(mode){
+ document.getElementById("ownerLoginForm").classList.toggle("hidden",mode!=="owner");
+ document.getElementById("staffLoginForm").classList.toggle("hidden",mode!=="staff");
+
+ document.getElementById("ownerLoginTab").className=
+  mode==="owner"?"primary":"secondary";
+
+ document.getElementById("staffLoginTab").className=
+  mode==="staff"?"primary":"secondary";
+
+ document.getElementById("authMessage").innerHTML="";
+}
+
+async function staffLogin(){
+ const staffId=document.getElementById("staffLoginId").value.trim();
+ const pin=document.getElementById("staffLoginPin").value.trim();
+
+ if(!staffId || !/^\d{6}$/.test(pin)){
+  message("authMessage","Staff ID နှင့် PIN ၆ လုံး မှန်ကန်စွာထည့်ပါ။","error");
+  return;
+ }
+
+ const {data,error}=await db.functions.invoke("staff-login",{
+  body:{staffId,pin}
+ });
+
+ if(error || !data?.session){
+  message("authMessage",data?.error || error?.message || "Login မအောင်မြင်ပါ။","error");
+  return;
+ }
+
+ const {error:sessionError}=await db.auth.setSession({
+  access_token:data.session.access_token,
+  refresh_token:data.session.refresh_token
+ });
+
+ if(sessionError){
+  message("authMessage",sessionError.message,"error");
+  return;
+ }
+
+ document.getElementById("staffLoginPin").value="";
+ await startApp();
+}
+
 async function signup(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
