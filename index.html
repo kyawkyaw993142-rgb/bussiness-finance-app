@@ -234,11 +234,37 @@ td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
    <button class="primary" onclick="downloadJSON()" data-i18n="backup">Download JSON backup</button>
    <button class="secondary" onclick="downloadCSV()" data-i18n="exportCSV">Export CSV</button>
   </div>
-  <div class="card">
-   <h2 data-i18n="accountInfo">Account information</h2>
-   <p id="accountEmail" class="small"></p>
-   <p class="small" data-i18n="staffInfo">Staff accounts must be created and assigned securely by the business owner.</p>
-  </div>
+     <div class="card">
+    <h2>ဝန်ထမ်းအကောင့်ဖန်တီးရန် / Create Staff Account</h2>
+
+    <label>Staff ID (3–30 characters)</label>
+    <input id="newStaffId" type="text"
+     placeholder="ဥပမာ STAFF001"
+     autocomplete="off">
+
+    <label>PIN (ဂဏန်း ၆ လုံး / 6 digits)</label>
+    <input id="newStaffPin" type="password"
+     inputmode="numeric" maxlength="6"
+     placeholder="Enter 6-digit PIN"
+     autocomplete="new-password">
+
+    <button class="primary"
+     style="width:100%;margin-top:15px"
+     onclick="createStaff()">
+     ဝန်ထမ်းအကောင့်ဖန်တီးမယ် / Create Staff
+    </button>
+
+    <div id="staffCreateMessage"></div>
+
+    <p class="small">
+     Staff ID တစ်ခုကို လုပ်ငန်းအားလုံးမှာ တစ်ကြိမ်သာ အသုံးပြုနိုင်သည်။
+    </p>
+   </div>
+
+   <div class="card">
+    <h2 data-i18n="accountInfo">Account information</h2>
+    <p id="accountEmail" class="small"></p>
+   </div>
  </div>
 </section>
 
