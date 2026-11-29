@@ -593,13 +593,22 @@ db.functions.invoke("creat-staff-V2",{
  });
 
  if(error || !data?.success){
+  let errorMessage = data?.error || "";
+
+  if(error?.context){
+    try{
+      const response = await error.context.clone().json();
+      errorMessage = response.error || response.message || errorMessage;
+    }catch(e){}
+  }
+
   message(
-   "staffCreateMessage",
-   data?.error || error?.message || "အကောင့်ဖန်တီးမရပါ။",
-   "error"
+    "staffCreateMessage",
+    errorMessage || error?.message || "အကောင့်ဖန်တီးမရပါ။",
+    "error"
   );
   return;
- }
+}
 
  document.getElementById("newStaffId").value="";
  document.getElementById("newStaffPin").value="";
