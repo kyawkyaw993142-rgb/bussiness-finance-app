@@ -583,7 +583,8 @@ async function createStaff(){
 
  message("staffCreateMessage","ဝန်ထမ်းအကောင့် ဖန်တီးနေသည်...");
 
- const {data,error}=await db.functions.invoke("creat-staff",{
+ const {data,error}=await 
+db.functions.invoke("creat-staff-V2",{
   body:{
    businessId:businessId,
    staffId:staffId,
