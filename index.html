@@ -147,14 +147,14 @@ td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
  </div>
 
  <div class="nav">
-  <button id="tabDashboard" class="active" onclick="showTab('dashboard')" data-i18n="dashboard">Dashboard</button>
+  <button id="tabDashboard" class="active ownerOnly" onclick="showTab('dashboard')" data-i18n="dashboard">Dashboard</button>
   <button id="tabRecords" onclick="showTab('records')" data-i18n="records">Records</button>
   <button id="tabAdd" onclick="showTab('add')" data-i18n="addRecord">Add record</button>
   <button id="tabTools" class="ownerOnly" onclick="showTab('tools')" data-i18n="tools">Tools</button>
  </div>
 
  <!-- DASHBOARD -->
- <div id="dashboardTab">
+ <div id="dashboardTab" class="ownerOnly">
   <div class="grid">
    <div class="card stat">
     <small data-i18n="totalIncome">Total income</small>
@@ -227,7 +227,7 @@ td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}
  </div>
 
  <!-- OWNER TOOLS -->
- <div id="toolsTab" class="hidden">
+ <div id="toolsTab" class="hidden ownerOnly">
   <div class="card">
    <h2 data-i18n="tools">Tools</h2>
    <p data-i18n="backupDesc">Download your business records.</p>
@@ -356,7 +356,6 @@ function applyLanguage(){
   if(translations[lang][key]) el.textContent=t(key);
  });
  document.getElementById("logoutBtn").textContent=t("logout");
- document.getElementById("loginBtn")?.textContent;
 }
 
 function message(id,text,type="notice"){
@@ -447,8 +446,12 @@ async function logout(){
  await db.auth.signOut();
  currentUser=null;
  businessId=null;
+ businessName="";
+ userRole="";
  records=[];
+ editingId=null;
  showView("loginView");
+ switchLoginMode("owner");
 }
 
 async function startApp(){
@@ -501,13 +504,16 @@ async function loadMembership(){
   userRole==="owner"?t("owner"):t("staff");
  document.getElementById("accountEmail").textContent=currentUser.email || "";
 
+ // Owner-only areas are hidden from Staff.
  document.querySelectorAll(".ownerOnly").forEach(el=>{
   el.classList.toggle("hidden",userRole!=="owner");
  });
 
  showView("appView");
  await loadRecords();
- showTab("dashboard");
+
+ // Owner starts at Dashboard. Staff starts at Records.
+ showTab(userRole==="owner"?"dashboard":"records");
 }
 
 async function createBusiness(){
@@ -548,13 +554,26 @@ async function loadRecords(){
 }
 
 function showTab(tab){
+ // Prevent Staff from opening Owner-only tabs.
+ if(userRole!=="owner" && (tab==="dashboard" || tab==="tools")){
+  tab="records";
+ }
+
  ["dashboard","records","add","tools"].forEach(name=>{
-  document.getElementById(name+"Tab").classList.toggle("hidden",name!==tab);
+  const section=document.getElementById(name+"Tab");
+  if(section){
+   section.classList.toggle("hidden",name!==tab);
+  }
+
   const button=document.getElementById("tab"+name.charAt(0).toUpperCase()+name.slice(1));
-  if(button)button.classList.toggle("active",name===tab);
+  if(button){
+   button.classList.toggle("active",name===tab);
+  }
  });
- if(tab==="dashboard")renderDashboard();
+
+ if(tab==="dashboard" && userRole==="owner")renderDashboard();
  if(tab==="records")renderRecords();
+
  if(tab==="add" && !editingId){
   document.getElementById("recordType").disabled=false;
   document.getElementById("recordType").value="income";
@@ -568,7 +587,7 @@ function showTab(tab){
 }
 
 function renderAll(){
- renderDashboard();
+ if(userRole==="owner")renderDashboard();
  renderRecords();
 }
 
@@ -579,6 +598,8 @@ function money(value){
 function monthOf(date){return String(date||"").slice(0,7);}
 
 function renderDashboard(){
+ if(userRole!=="owner")return;
+
  const month=document.getElementById("monthFilter").value ||
   new Date().toISOString().slice(0,7);
  document.getElementById("monthFilter").value=month;
@@ -641,6 +662,13 @@ async function saveRecord(){
  if(!Number.isFinite(amount)||amount<=0){
   message("recordMessage",t("enterAmount"),"error");return;
  }
+
+ // Staff can add records but cannot update existing records.
+ if(editingId && userRole!=="owner"){
+  message("recordMessage",t("ownerOnly"),"error");
+  return;
+ }
+
  const data={
   business_id:businessId,
   type:document.getElementById("recordType").value,
@@ -742,8 +770,12 @@ async function init(){
   if(event==="SIGNED_OUT"){
    currentUser=null;
    businessId=null;
+   businessName="";
+   userRole="";
    records=[];
+   editingId=null;
    showView("loginView");
+   switchLoginMode("owner");
   }
  });
 }
